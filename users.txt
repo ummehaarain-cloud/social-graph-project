@@ -1,0 +1,6 @@
+Alice,alice@email.com,22,coding,music,travel
+Bob,bob@email.com,25,gaming,coding,sports
+Charlie,charlie@email.com,21,music,travel,art
+Diana,diana@email.com,23,sports,coding,music
+Eve,eve@email.com,24,gaming,coding,travel
+Frank,frank@email.com,26,art,music,sports

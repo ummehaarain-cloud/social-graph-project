@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Graph — Friend Network Explorer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ambient aurora background -->
+<div class="aurora" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ── Header ── -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div class="brand-text">
+        <h1>Social graph</h1>
+        <p>Friend network explorer</p>
+      </div>
+    </div>
+    <div class="stats" id="statsBar">
+      <div class="stat"><span class="stat-num pink" id="statUsers">0</span><span class="stat-label">users</span></div>
+      <div class="stat"><span class="stat-num violet" id="statEdges">0</span><span class="stat-label">ties</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ── Left: user list + add ── -->
+    <aside class="panel panel-left">
+      <div class="panel-head">
+        <h2>People</h2>
+        <button class="btn-icon" id="addUserBtn" title="Add person">+</button>
+      </div>
+      <input type="search" class="search" id="userSearch" placeholder="Search people…" autocomplete="off">
+      <div class="userlist" id="userList"></div>
+    </aside>
+
+    <!-- ── Center: the graph (signature element) ── -->
+    <main class="panel panel-graph">
+      <div class="graph-head">
+        <h2>Network</h2>
+        <span class="graph-hint">drag nodes &middot; click to inspect &middot; <kbd>Esc</kbd> cancels connect</span>
+      </div>
+      <svg id="graphSvg" class="graph-svg"></svg>
+      <div class="legend">
+        <span class="legend-item"><i class="legend-line weak"></i>weak tie</span>
+        <span class="legend-item"><i class="legend-line medium"></i>medium</span>
+        <span class="legend-item"><i class="legend-line strong"></i>strong</span>
+        <span class="legend-item legend-right"><i class="legend-dot"></i>node size = friend count</span>
+      </div>
+    </main>
+
+    <!-- ── Right: inspector ── -->
+    <aside class="panel panel-right" id="inspector">
+      <div class="empty-state">
+        <p class="empty-glyph">◈</p>
+        <p>Select a node in the network to see friends, mutuals &amp; recommendations.</p>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ── Add user modal ── -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <form class="modal" id="addUserForm">
+    <h3>Add a person</h3>
+    <p class="modal-sub">They join the network without ties — connect them from the graph.</p>
+    <label>Name <input type="text" id="fName" required maxlength="30" autocomplete="off"></label>
+    <label>Email <input type="email" id="fEmail" required autocomplete="off"></label>
+    <label>Age <input type="number" id="fAge" min="1" max="120" required></label>
+    <label>Interests <input type="text" id="fInterests" placeholder="coding, music, travel" autocomplete="off"></label>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="cancelAdd">Cancel</button>
+      <button type="submit" class="btn-primary">Add person</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
